@@ -1,0 +1,34 @@
+@import "tailwindcss" source("..");
+
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, system-ui, sans-serif;
+  /* Área segura do iPhone, com a tela cheia do app instalado. No topo, a folga vem além
+     dela: colado à barra de status, o título aparece apagado. */
+  padding: calc(env(safe-area-inset-top) + 2rem) max(1.5rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+}
+
+/* Abaixo de 16 px o Safari dá zoom ao focar o campo. */
+input {
+  font-size: max(1rem, 16px);
+}
